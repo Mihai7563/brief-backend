@@ -1,7 +1,9 @@
 import express from 'express';
 import briefRoutes from './routes/briefs.js';
 import categoryRoutes from './routes/categories.js';
-import authRoutes from './routes/auth.js';
+import commonAuthRoutes from './routes/auth/_common.js';
+import brandAuthRoutes from './routes/auth/brands.js';
+import creativeAuthRoutes from './routes/auth/creatives.js';
 import applicationsRoutes from './routes/applications.js';
 
 const app = express();
@@ -12,7 +14,9 @@ app.use(express.json());
 try {
   app.use('/api/briefs', briefRoutes);
   app.use('/api/categories', categoryRoutes);
-  app.use('/api/auth', authRoutes);
+  app.use('/api/auth', commonAuthRoutes);
+  app.use('/api/auth/brands', brandAuthRoutes);
+  app.use('/api/auth/creatives', creativeAuthRoutes);
   app.use('/api/applications', applicationsRoutes);
 } catch (error) {
   console.error('Error setting up routes:', error);

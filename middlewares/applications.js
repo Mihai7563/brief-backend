@@ -1,4 +1,5 @@
-import { getUserDataFromToken } from "../utils.js";
+import { getUserDataFromToken } from "../routes/auth/_utils.js";
+
 import pool from "../db.js";
 import config from "../config.js";
 

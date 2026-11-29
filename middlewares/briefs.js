@@ -1,6 +1,5 @@
-import { isNumber, isString, checkDateFormat, getCurrentDate, getUserDataFromToken } from "../utils.js";
-import bcrypt from "bcrypt";
-// import jwt from "jsonwebtoken";
+import { isNumber, isString, checkDateFormat, getCurrentDate } from "../utils.js";
+import { getUserDataFromToken } from "../routes/auth/_utils.js";
 import pool from "../db.js";
 import config from "../config.js";
 
@@ -42,7 +41,7 @@ export async function briefDataValidator(req, res, next) {
 export function checkExistingBriefId(extractBriefId) {
     return async (req, res, next) => {
         const id = extractBriefId(req);
-        if(typeof id !== 'number'){
+        if(typeof id !== 'number' || isNaN(id)) {
             return res.status(422).json({ error: 'Invalid brief id' });
         }
         const [rows] = await pool.query('SELECT * FROM briefs WHERE id = ?', [id]);
