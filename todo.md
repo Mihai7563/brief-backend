@@ -1,14 +1,17 @@
 # TODO
 
 ## BRIEFS
+- Create a column for the winning application
+- Update brief migration
+- selectWinningApplication endpoint (PUT briefs/setWinner) 
+    - request body: briefId, applicationId 
 
 ## APPLICATIONS
-- Refactor applications to a single applications/ route
-    - Listing creative applications (my applications as a creative) 
-    - Listing applications for all the brand's briefs
-    - Listing applications for a brief
-    - Restrict post if brief deadline is in the past
+- Create a nested route GET /creative/creativeId/applications
+- Create a nested route GET briefs/briefId/applications
+- Restrict post if brief deadline is in the past
 - Rethinking the brief application update system (history of demo uploads) 
+- GET / should display overall applications across all briefs on the app
 
 ## REGISTER
 - Email verification
