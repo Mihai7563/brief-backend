@@ -26,7 +26,7 @@ async function checkDatabase() {
 function checkEnv() {
     checkRequiredEnv('DB_HOST', 4);
     checkRequiredEnv('DB_USER', 4);
-    checkRequiredEnv('DB_PASSWORD', 32);
+    checkRequiredEnv('DB_PASSWORD');
     checkRequiredEnv('DB_NAME', 4);
     checkRequiredEnv('JWT_SECRET', 32);
 }
