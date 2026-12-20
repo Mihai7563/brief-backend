@@ -1,5 +1,8 @@
 # TODO
 
+## !SECURITY
+- JWT security hardening
+
 ## BRIEFS
 - Create a column for the winning application
 - Update brief migration

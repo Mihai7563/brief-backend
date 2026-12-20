@@ -5,11 +5,15 @@ import commonAuthRoutes from './routes/auth/_common.js';
 import brandAuthRoutes from './routes/auth/brands.js';
 import creativeAuthRoutes from './routes/auth/creatives.js';
 import applicationsRoutes from './routes/applications.js';
+import preflight from './preflight.js';
+
+await preflight();
 
 const app = express();
 const port = 3000;
 
 app.use(express.json());
+
 
 try {
   app.use('/api/briefs', briefRoutes);
