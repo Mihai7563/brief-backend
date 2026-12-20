@@ -3,18 +3,23 @@ import pool from '../../db.js';
 
 export function getUserDataFromToken(req) {
     const authHeader = req.headers.authorization;
-    const token = authHeader?.split(' ')[1];
 
-    if (!token) {
+    if (typeof authHeader !== 'string') {
         return null;
     }
 
-    const userData = jwt.decode(token, process.env.JWT_SECRET);
-    if (!userData) {
+    const [scheme, token] = authHeader.split(' ');
+    if (scheme !== 'Bearer' || !token) {
         return null;
     }
 
-    return userData;
+    try {
+        return jwt.verify(token, process.env.JWT_SECRET);
+    }
+    catch (error) {
+        console.error('Error verifying JWT token:', error);
+        return null;
+    }
 }
 
 
